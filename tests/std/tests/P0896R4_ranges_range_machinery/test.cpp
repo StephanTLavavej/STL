@@ -146,7 +146,7 @@ static_assert(test_cpo(ranges::views::zip));
 static_assert(test_cpo(ranges::views::zip_transform));
 #endif // _HAS_CXX23
 
-void test_cpo_ambiguity() {
+void test_cpo_ambiguity() { // COMPILE-ONLY
     using namespace std::ranges;
 
     // This type is *really* associated with namespace std:

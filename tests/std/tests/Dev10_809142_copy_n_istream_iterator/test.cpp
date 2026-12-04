@@ -24,10 +24,9 @@ void assert_zeroes(const Container& a) {
     assert(all_of(a.begin(), a.end(), [](const auto& c) { return c == 0; }));
 }
 
-// Compile time test covers:
-// VSO-227957 - _Destroy_range fails to compile for iterator types
+// Test VSO-227957 "_Destroy_range fails to compile for iterator types"
 template <typename Container>
-void compile_time_test_impl() {
+void test_VSO_227957_impl() { // COMPILE-ONLY
     Container c{};
     uninitialized_copy_n(begin(c), 1, begin(c));
     uninitialized_copy(begin(c), end(c), begin(c));
@@ -35,13 +34,13 @@ void compile_time_test_impl() {
     uninitialized_fill_n(begin(c), 1, typename Container::value_type{});
 }
 
-void compile_time_test() {
-    compile_time_test_impl<forward_list<int>>();
-    compile_time_test_impl<forward_list<string>>();
-    compile_time_test_impl<list<int>>();
-    compile_time_test_impl<list<string>>();
-    compile_time_test_impl<vector<int>>();
-    compile_time_test_impl<vector<string>>();
+void test_VSO_227957() { // COMPILE-ONLY
+    test_VSO_227957_impl<forward_list<int>>();
+    test_VSO_227957_impl<forward_list<string>>();
+    test_VSO_227957_impl<list<int>>();
+    test_VSO_227957_impl<list<string>>();
+    test_VSO_227957_impl<vector<int>>();
+    test_VSO_227957_impl<vector<string>>();
 }
 
 int main() {

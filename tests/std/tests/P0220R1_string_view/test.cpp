@@ -1316,7 +1316,7 @@ struct std::char_traits<char_wrapper> {
     }
 };
 
-void test_C6510_warning() { // compile-only
+void test_C6510_warning() { // COMPILE-ONLY
     char_wrapper a[] = {{'a'}, {'b'}, {'c'}, {'\0'}};
     basic_string_view<char_wrapper> sv(a);
     (void) sv;

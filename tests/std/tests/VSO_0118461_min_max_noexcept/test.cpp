@@ -21,7 +21,7 @@ struct my_int {
 };
 
 template <typename T>
-void test_noexcept_predicates(const T& val) {
+void test_noexcept_predicates(const T& val) { // COMPILE-ONLY
     auto noexcept_pred = [](const T&, const T&) noexcept { return false; };
     auto throwing_pred = [](const T&, const T&) noexcept(false) { return false; };
 
@@ -38,7 +38,7 @@ void test_noexcept_predicates(const T& val) {
 // Instead, this was requested to help teams using OACR.
 // Previous to this change, std::min and std::max would always trigger OACR warnings
 // that std::min/max are throwing operations, even when using types that would not.
-void test_noexcept() {
+void test_noexcept() { // COMPILE-ONLY
     my_int<false> throwing_val;
     my_int<true> noexcept_val;
 
@@ -73,8 +73,6 @@ void test_clamp_returned_argument() {
 #endif // _HAS_CXX17
 
 int main() {
-    // test_noexcept is compile-only
-
 #if _HAS_CXX17
     test_clamp_returned_argument();
 #endif // _HAS_CXX17

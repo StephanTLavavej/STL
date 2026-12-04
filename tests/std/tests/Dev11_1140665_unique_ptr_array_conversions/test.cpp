@@ -178,7 +178,7 @@ namespace lwg_2905 {
 
 // also test DevCom-754487 "std::swap of unique_ptr to incomplete type fails to compile"
 struct incomplete;
-void my_swap(unique_ptr<incomplete>& lhs, unique_ptr<incomplete>& rhs) {
+void test_DevCom_754487(unique_ptr<incomplete>& lhs, unique_ptr<incomplete>& rhs) { // COMPILE-ONLY
     STATIC_ASSERT(noexcept(swap(lhs, rhs)));
     swap(lhs, rhs);
 }

@@ -87,13 +87,12 @@ void test_nullptr_compares() {
     assert(!(nullptr != atomic<void*>{}));
 }
 
-// Also test:
+// Also test at compile time:
 // DevDiv-826403 "<atomic>: passing volatile atomic<T> to store won't compile  [libs-conformance]"
 // DevDiv-829873 "<atomic>: Error when using atomic pointer to const"
 // DevDiv-846428 "<atomic>: std::atomic<T>::store with volatile specifier does not work for non-integral type"
 // DevDiv-879700 "<atomic>: atomic<T *> constructor missing cast?"
 // DevDiv-1181758 "<atomic>: MSVC 2015 std::atomic is implemented using non-conforming C++"
-// This is compile-only.
 
 template <typename T>
 struct is_object_pointer : false_type {};
@@ -101,7 +100,7 @@ template <typename T>
 struct is_object_pointer<T*> : is_object<T>::type {};
 
 template <typename Obj, typename Atom>
-void helper4_integral(Obj& obj, Atom& atom, true_type) {
+void helper4_integral(Obj& obj, Atom& atom, true_type) { // COMPILE-ONLY
     obj = atom.fetch_and(42);
     obj = atom.fetch_and(42, memory_order_seq_cst);
 
@@ -117,11 +116,10 @@ void helper4_integral(Obj& obj, Atom& atom, true_type) {
 }
 
 template <typename Obj, typename Atom>
-void helper4_integral(Obj&, Atom&, false_type) {}
+void helper4_integral(Obj&, Atom&, false_type) {} // COMPILE-ONLY
 
 template <typename Obj, typename Atom>
-void helper3_integral_object_pointer(Obj& obj, Atom& atom, true_type) {
-
+void helper3_integral_object_pointer(Obj& obj, Atom& atom, true_type) { // COMPILE-ONLY
     obj = ++atom;
     obj = --atom;
     obj = atom++;
@@ -129,10 +127,10 @@ void helper3_integral_object_pointer(Obj& obj, Atom& atom, true_type) {
 }
 
 template <typename Obj, typename Atom>
-void helper3_integral_object_pointer(Obj&, Atom&, false_type) {}
+void helper3_integral_object_pointer(Obj&, Atom&, false_type) {} // COMPILE-ONLY
 
 template <typename Obj, typename Atom>
-void helper5_arithmetic_object_pointer(Obj& obj, Atom& atom, true_type) {
+void helper5_arithmetic_object_pointer(Obj& obj, Atom& atom, true_type) { // COMPILE-ONLY
     obj = atom.fetch_add(42);
     obj = atom.fetch_add(42, memory_order_seq_cst);
 
@@ -144,10 +142,10 @@ void helper5_arithmetic_object_pointer(Obj& obj, Atom& atom, true_type) {
 }
 
 template <typename Obj, typename Atom>
-void helper5_arithmetic_object_pointer(Obj&, Atom&, false_type) {}
+void helper5_arithmetic_object_pointer(Obj&, Atom&, false_type) {} // COMPILE-ONLY
 
 template <typename Obj, typename Atom>
-void helper2() {
+void helper2() { // COMPILE-ONLY
     Obj obj{};
 
     Atom atom;
@@ -190,7 +188,7 @@ void helper2() {
 }
 
 template <typename Obj>
-void helper1() {
+void helper1() { // COMPILE-ONLY
     helper2<Obj, atomic<Obj>>();
 
 #if _HAS_CXX20
@@ -207,7 +205,7 @@ struct Bytes {
     unsigned char bytes[N];
 };
 
-void test_types() {
+void test_types() { // COMPILE-ONLY
     helper1<int8_t>();
     helper1<int16_t>();
     helper1<int32_t>();

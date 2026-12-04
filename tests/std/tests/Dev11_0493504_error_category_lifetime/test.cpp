@@ -167,10 +167,10 @@ int main() {
 
 
 // Also test DevDiv-833886 "<system_error>: comparisons should be free functions".
-bool test_code(const io_errc l, const error_code& r) {
+bool test_code(const io_errc l, const error_code& r) { // COMPILE-ONLY
     return l == r && l != r && l < r;
 }
 
-bool test_condition(const errc l, const error_condition& r) {
+bool test_condition(const errc l, const error_condition& r) { // COMPILE-ONLY
     return l == r && l != r && l < r;
 }
