@@ -6,7 +6,7 @@
 // Regression test for GH-1830, in which ranges::uninitialized_copy used
 // _Rewrap_iterator which was defined in <algorithm> (now in <xutility>).
 
-void unused_function() {
+void test_gh_1830() { // COMPILE-ONLY
     const int src[] = {11, 22, 33, 44, 55};
     int dst[5];
 

@@ -546,7 +546,7 @@ STATIC_ASSERT(is_same_v<result_of_t<ClassTemplatedAndOverloaded(int*)>, shared_p
 STATIC_ASSERT(is_same_v<result_of_t<ClassTemplatedAndOverloaded(long*)>, shared_ptr<long>>);
 STATIC_ASSERT(is_same_v<result_of_t<ClassConversion(int, int)>, unsigned long>);
 
-void test_lambdas() {
+void test_lambdas() { // COMPILE-ONLY
     int i = 1729;
 
     auto lambda_stateless = [](int x) { return x < 5; };
