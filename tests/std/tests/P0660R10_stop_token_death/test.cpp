@@ -39,7 +39,7 @@ int main(int argc, char* argv[]) {
     std_testing::death_test_executive exec;
 
     exec.add_death_tests({
-        test_case_throw_during_request_stop,
+        test_case_throw_during_callback_ctor,
         test_case_throw_during_callback_lvalue_ctor,
         test_case_throw_during_request_stop,
     });
