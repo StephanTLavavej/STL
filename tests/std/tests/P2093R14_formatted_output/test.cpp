@@ -210,29 +210,6 @@ const locale& get_utf8_locale() {
     return utf8_locale;
 }
 
-wstring string_to_wstring(const string_view str) {
-    using facet_type = codecvt<wchar_t, char, mbstate_t>;
-    const facet_type& facet{use_facet<facet_type>(get_utf8_locale())};
-
-    mbstate_t conversion_state{};
-    const size_t num_chars_required = static_cast<size_t>(
-        facet.length(conversion_state, str.data(), str.data() + str.size(), (numeric_limits<size_t>::max)()));
-
-    wstring output_str;
-    output_str.resize_and_overwrite(num_chars_required, [&](wchar_t* const dest_str_ptr, const size_t output_size) {
-        const char* src_end_ptr;
-        wchar_t* dest_end_ptr;
-        const codecvt_base::result conversion_result = facet.in(conversion_state, str.data(), str.data() + str.size(),
-            src_end_ptr, dest_str_ptr, dest_str_ptr + output_size, dest_end_ptr);
-
-        assert(conversion_result == codecvt_base::ok);
-
-        return dest_end_ptr - dest_str_ptr;
-    });
-
-    return output_str;
-}
-
 string wstring_to_string(const wstring_view wide_str) {
     using facet_type = codecvt<wchar_t, char, mbstate_t>;
     const facet_type& facet{use_facet<facet_type>(get_utf8_locale())};
