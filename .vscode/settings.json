@@ -32,7 +32,9 @@
         "./tests/utils"
     ],
     "search.exclude": {
+        "stl/inc/__msvc_random_ziggurat_tables.hpp": true,
         "stl/src/xcharconv_ryu_tables.cpp": true,
+        "tests/std/include/floating_point_test_cases.hpp": true,
         "tests/std/tests/P0067R5_charconv/*test_cases*.hpp": true
     }
 }
