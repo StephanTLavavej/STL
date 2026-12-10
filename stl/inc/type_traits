@@ -352,7 +352,7 @@ _EXPORT_STD template <class _Ty>
 _NO_SPECIALIZATIONS_OF_TYPE_TRAITS constexpr bool is_enum_v = __is_enum(_Ty);
 
 #if _HAS_CXX23
-#ifdef __clang__ // TRANSITION, DevCom-10870354 (MSVC, EDG)
+#ifdef __clang__ // TRANSITION, DevCom-10870354 (MSVC), EDG-716
 _EXPORT_STD template <class _Ty>
 _NO_SPECIALIZATIONS_OF_TYPE_TRAITS constexpr bool is_scoped_enum_v = __is_scoped_enum(_Ty);
 
