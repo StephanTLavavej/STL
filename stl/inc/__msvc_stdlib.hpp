@@ -15,7 +15,8 @@
 #ifndef __MSVC_STDLIB_HPP
 #define __MSVC_STDLIB_HPP
 
-// Prevent later inclusions of <stdlib.h> from having any effect.
+// When /Zc:cmath is used, the MSVC frontend should intercept all inclusions of <stdlib.h>.
+// If the UCRT's <stdlib.h> is somehow included later, prevent it from having any effect.
 #define _INC_STDLIB
 
 #include <corecrt.h>

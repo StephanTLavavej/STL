@@ -3,14 +3,13 @@
 // Copyright (c) Microsoft Corporation.
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
+// This file intentionally avoids providing most of the Microsoft-specific/non-Standard machinery in <math.h>.
+
 #ifndef __MSVC_MATH_HPP
 #define __MSVC_MATH_HPP
 
-// When a user writes `#include <math.h>`, the MSVC frontend arranges for this file to be included first.
-// Because this file is intended to supersede the UCRT's math components, we define the _INC_MATH macro
-// to neutralize the contents of math.h when it is processed after. _INC_MATH is used as the include guard
-// for the UCRT's math.h and is an intended public API.
-// This file intentionally avoids providing most of the Microsoft-specific/non-Standard machinery in math.h.
+// When /Zc:cmath is used, the MSVC frontend should intercept all inclusions of <math.h>.
+// If the UCRT's <math.h> is somehow included later, prevent it from having any effect.
 #define _INC_MATH
 
 #include <yvals_core.h>
