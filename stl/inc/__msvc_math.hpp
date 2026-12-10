@@ -22,13 +22,6 @@ _STL_DISABLE_CLANG_WARNINGS
 #pragma push_macro("new")
 #undef new
 
-// https://learn.microsoft.com/cpp/c-runtime-library/math-constants
-// These non-Standard macros (`M_PI` etc.) are widely used, but at least they're opt-in.
-// The <numbers> header is a Standard alternative.
-#ifdef _USE_MATH_DEFINES
-#include <corecrt_math_defines.h>
-#endif
-
 extern "C++" {
 namespace _Msvc { // duplicate type traits not provided by <yvals_core.h>
     template <class _Ty>
@@ -394,3 +387,13 @@ _STL_RESTORE_CLANG_WARNINGS
 #endif // _STL_COMPILER_PREPROCESSOR
 
 #endif // __MSVC_MATH_HPP
+
+// https://learn.microsoft.com/cpp/c-runtime-library/math-constants
+// These non-Standard macros (`M_PI` etc.) are widely used, but at least they're opt-in.
+// The <numbers> header is a Standard alternative.
+// NOTE: This is OUTSIDE of the idempotency guard, matching how the UCRT's <math.h> behaves.
+#if _STL_COMPILER_PREPROCESSOR
+#ifdef _USE_MATH_DEFINES
+#include <corecrt_math_defines.h>
+#endif // ^^^ defined(_USE_MATH_DEFINES) ^^^
+#endif // _STL_COMPILER_PREPROCESSOR
