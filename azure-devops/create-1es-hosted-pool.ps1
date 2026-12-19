@@ -39,6 +39,7 @@ $Timestamp = $CurrentDate.ToString('yyyy-MM-ddTHHmm')
 # | Fadsv7 | australiaeast  |  3024 |
 # | Fadsv7 | swedencentral  |  2560 |
 # | Fadsv7 | uksouth        |  2048 |
+# | Fadsv7 | westeurope     |  2048 |
 # | Dpdsv7 | swedencentral  |  2048 |
 # | Dpdsv7 | westus2        |  2048 |
 
@@ -47,7 +48,7 @@ if ($VMSku -ieq 'Fadsv7') {
   $ProtoVMSize = 'Standard_F16ads_v7'
   $PoolSkuName = 'Standard_F64ads_v7'
   $PoolSize = 32 # Locations where we have quota for at least 2048 cores (32 VMs):
-  $AvailableLocations = @('australiaeast', 'swedencentral', 'uksouth')
+  $AvailableLocations = @('australiaeast', 'swedencentral', 'uksouth', 'westeurope')
 } elseif ($VMSku -ieq 'Dpdsv7') {
   $Arch = 'arm64'
   $ProtoVMSize = 'Standard_D16pds_v7'
